@@ -1,0 +1,82 @@
+riddles = [
+    {"hint": "最贵的话，一个字值一万两黄金。", "answer": "一字千金"},
+    {"hint": "最大的嘴，能一口吞掉天地。", "answer": "气吞山河"},
+    {"hint": "最长的一天，过了24小时像过了一年。", "answer": "度日如年"},
+    {"hint": "最长的腿，一步就能跨到天边。", "answer": "一步登天"},
+    {"hint": "最小的针，可引线穿孔动作入微。", "answer": "穿针引线"},
+    {"hint": "最重的话，说出来让人无法反驳。", "answer": "一言九鼎"},
+    {"hint": "最快的时间，如箭般射走了就再也回不来。", "answer": "光阴似箭"},
+    {"hint": "最宽的视野，一眼能看到千里之外。", "answer": "一览无余"},
+    {"hint": "最高的人，头顶着天脚踩着地。", "answer": "顶天立地"},
+    {"hint": "最假的肉，看起来是羊吃起来是狗。", "answer": "挂羊头卖狗肉"},
+    {"hint": "最怪的脸，一半哭一半笑。", "answer": "哭笑不得"},
+    {"hint": "最深的呼吸，一口气吸进去就凝聚了神态。", "answer": "屏气凝神"},
+    {"hint": "最笨的谋划，只在纸上讨论忘了实际情况。", "answer": "纸上谈兵"},
+    {"hint": "最沉的包袱，一旦放下浑身轻松。", "answer": "如释重负"},
+    {"hint": "最短的季节，只有三天就过完了。", "answer": "一日三秋"},
+    {"hint": "最空的房子，除了墙什么都没有。", "answer": "家徒四壁"},
+    {"hint": "最慢的变化，过了十年还是老样子。", "answer": "一成不变"},
+    {"hint": "最贵的承诺，说出口就值千金。", "answer": "一诺千金"},
+    {"hint": "最直的弯路，走着走着又回到起点。", "answer": "南辕北辙"},
+    {"hint": "最冷的笑话，听完后浑身发抖。", "answer": "寒风刺骨"}]
+tiwc = ["有点可惜了，但也没什么大不了的","不惧浮云终遮蔽日，总有云开散雾气时，猜错了没关系","不是吧bro,下次注意的就行了"]
+praises = ["吓哭了，太强了！不愧是你！","有两下子！你没有看答案吧", "哎哟不错哟！看好你哟！", "666 六百六十六！", "we are superland！go go go!", "你是牛吗？这么牛！呜呼呼nice！"]
+noddle = ["搞什么？你是不是搞错了，再来一次吧！","要不看一下提示吧，我怕你~~，再来一次吧","啊，哭吓了~怎么简单，不会不会吧？要不再来一次？","没关系，失败是成功他mother，请again one !"]
+score = 0
+print("(❁´◡`❁) 🤞 欢迎来到我猜成语简化版！🥳🚩")
+input ()
+print("在这里，你有五个成语需要猜测！每个词语有两次机会！")
+input()
+print("成语一般是四个字，也有五个字！")
+input()
+print("提示🚨（所有答案全在这里！就怕你猜不对）:\n"
+      "一字千金","气吞山河","度日如年\n"
+      "一步登天", "穿针引线","一言九鼎\n"
+      "光阴似箭", "一览无余","顶天立地\n"
+      "挂羊头卖狗肉", "哭笑不得","屏气凝神\n"
+      "纸上谈兵", "如释重负", "一日三秋\n"
+      "家徒四壁", "一成不变","一诺千金\n"
+      "南辕北辙", "寒风刺骨")
+input()
+print("\n")
+print("祝你好运，赶紧开始吧！")
+input()
+print ("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~🚩\n")
+import random
+ti = random.sample(riddles,5 )
+for a,c in enumerate (ti,1):
+    input("点一下")
+    sb = random.choice(riddles)
+    hint = sb ["hint"]
+    love = sb ["answer"]
+    max_attempts = 2
+    print(f"🟢请猜第{a}个成语:")
+    print(hint)
+    def get_praise():
+        return random.choice(praises)
+    def get_praise2():
+        return random.choice(tiwc)
+    def get_praise3():
+        return random.choice(noddle )
+    for attempt in range(max_attempts):
+      guess = input("请告诉我你的答案: ").strip()
+      if  guess == love:
+          score += 1
+          print(get_praise())
+          input("赶紧下一个吧😊")
+          break
+      if attempt < 1:
+           print(get_praise3())
+      else:
+           print(get_praise2())
+input("点击下一步")
+if score == 5:
+    print("满载满归，大满贯就是你！一个不错全对啦🥳🥳")
+if score >= 3:
+    print(f"铛铛铛🥳！你一共答对{score}道题\n快来去炫耀吧!")
+else:
+    print(f"你猜对了{score}，没关系😊人生难免失误，抬头向前更重要！")
+input("点击一下")
+print("\n")
+input(f"OK，本次猜成语游戏就结束了.\n""本人技术小白，游戏存在不足，请多见谅😊\n""谢你的参与，有事可留言，拜拜🤗")
+input("🔚如果还想玩，退出再进，可以刷新咯!🤞")
